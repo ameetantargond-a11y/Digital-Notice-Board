@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Noticeboard – Belagumba Gram Panchayat</title>
+<meta name="theme-color" content="#f28c28">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%2296%22 fill=%22%23f28c28%22/%3E%3Cpath d=%22M256 100 96 200h320z%22 fill=%22%23fff%22/%3E%3Crect x=%22130%22 y=%22220%22 width=%2240%22 height=%22150%22 fill=%22%23fff%22/%3E%3Crect x=%22236%22 y=%22220%22 width=%2240%22 height=%22150%22 fill=%22%23fff%22/%3E%3Crect x=%22342%22 y=%22220%22 width=%2240%22 height=%22150%22 fill=%22%23fff%22/%3E%3Crect x=%2296%22 y=%22390%22 width=%22320%22 height=%2230%22 fill=%22%231f8a4c%22/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="manifest" id="mf">
+<script>
+/* Manifest + icon are embedded here, so no separate manifest.json / icon.svg files are needed */
+(function(){try{var u="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 rx=%2296%22 fill=%22%23f28c28%22/%3E%3Cpath d=%22M256 100 96 200h320z%22 fill=%22%23fff%22/%3E%3Crect x=%22130%22 y=%22220%22 width=%2240%22 height=%22150%22 fill=%22%23fff%22/%3E%3Crect x=%22236%22 y=%22220%22 width=%2240%22 height=%22150%22 fill=%22%23fff%22/%3E%3Crect x=%22342%22 y=%22220%22 width=%2240%22 height=%22150%22 fill=%22%23fff%22/%3E%3Crect x=%2296%22 y=%22390%22 width=%22320%22 height=%2230%22 fill=%22%231f8a4c%22/%3E%3C/svg%3E";
+var m={name:"Digital Noticeboard \u2013 Belagumba Gram Panchayat",short_name:"Noticeboard",start_url:location.href.split("#")[0],display:"standalone",background_color:"#fff8ec",theme_color:"#f28c28",icons:[{src:u,sizes:"any",type:"image/svg+xml",purpose:"any"}]};
+document.getElementById("mf").href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#1d3b6e;--mut:#5f6f8a;--sf:#f28c28;--gr:#1f8a4c;--bl:#2a6fdb;--pk:#d6477a;--line:#f0e0c4;--chip:#fff;--tagbg:#fdf0d8;--tagfg:#a35a00;--fc:#eef6ff;--log:#fffdf7;--inp:#fff;--g1:#fff3d9;--g2:#eefaf1;--sh:#1d3b6e14}
+[data-theme=dark]{--bg:#0e1522;--card:#172136;--ink:#e8eefc;--mut:#a3b3d1;--line:#2b3a58;--chip:#1c2a45;--tagbg:#3a2d14;--tagfg:#ffcf8a;--fc:#1b2b47;--log:#111b2e;--inp:#111b2e;--g1:#0e1522;--g2:#0f1d1c;--sh:#0008}
+*{box-sizing:border-box;margin:0}
+html{font-size:16px}
+body{font-family:"Noto Sans Kannada","Noto Sans Telugu","Noto Sans Devanagari","Noto Sans",system-ui,Segoe UI,sans-serif;background:linear-gradient(180deg,var(--g1),var(--g2) 70%);color:var(--ink);min-height:100vh;transition:background .3s,color .3s}
+header{background:linear-gradient(90deg,#e0761a,#e8a23a 45%,#1f8a4c);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 3px 12px #0003;text-shadow:0 1px 3px #0006}
+.brand{display:flex;gap:12px;align-items:center}.emb{font-size:2.4rem;line-height:1;background:#fff3;border-radius:50%;width:54px;height:54px;display:grid;place-items:center;text-shadow:none}
+header h1{font-size:1.5rem}header p{font-size:.9rem}
+.right{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tools{display:flex;gap:6px}
+.ico{width:38px;height:38px;border-radius:50%;border:2px solid #fff9;background:#fff3;color:#fff;font-size:1rem;font-weight:700;text-shadow:none;transition:.2s}.ico:hover{background:#fff6;transform:scale(1.08)}
+.clock{text-align:right;font-weight:600}.clock small{display:block;font-weight:400}
+.net{background:#b00020;color:#fff;border-radius:99px;padding:2px 10px;font-size:.8rem}
+button{font:inherit;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:12px 20px 4px}
+.grp{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--sf);background:var(--chip);color:var(--ink);padding:6px 14px;border-radius:99px;font-weight:600;transition:.15s}.chip:hover{transform:translateY(-1px)}
+.chip.on{background:var(--sf);color:#fff}
+.lang .chip{border-color:var(--gr)}.lang .chip.on{background:var(--gr)}
+.sbox{padding:6px 20px}.sbox input{width:100%;max-width:460px;padding:10px 14px;border:2px solid var(--line);border-radius:99px;font:inherit;background:var(--inp);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;padding:8px 20px}
+.st{background:var(--card);border-radius:14px;padding:10px 12px;text-align:center;box-shadow:0 3px 10px var(--sh);transition:.2s}.st:hover{transform:translateY(-3px)}
+.st .si{font-size:1.4rem;display:block}.st b{font-size:1.8rem;display:block}.st small{color:var(--mut)}
+.cd{margin:6px 20px;background:linear-gradient(90deg,#5b3fd0,#2a6fdb);color:#fff;border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 4px 14px var(--sh)}
+.cd .tag{background:#fff3;color:#fff}
+.cdn{display:flex;gap:8px}.u{background:#fff2;border-radius:10px;padding:4px 10px;text-align:center;min-width:54px}.u b{font-size:1.3rem;display:block}.u small{font-size:.7rem}
+.tick{background:var(--card);border-block:2px dashed var(--sf);overflow:hidden;white-space:nowrap;padding:8px 0;margin-top:8px}
+.tick span{display:inline-block;padding-left:100%;animation:m 40s linear infinite;font-weight:600}.tick:hover span{animation-play-state:paused}
+@keyframes m{to{transform:translateX(-100%)}}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;padding:16px 20px 30px}
+.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 4px 14px var(--sh);border-top:6px solid var(--c);transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px var(--sh)}
+.card h2{font-size:1.15rem;margin-bottom:10px;color:var(--c)}
+.item{padding:8px 0 8px 10px;border-left:4px solid var(--c);border-bottom:1px solid var(--line);margin-bottom:4px}.item:last-child{border-bottom:0}
+.item b{display:block}.item.exp{opacity:.55}
+.meta{font-size:.85rem;color:var(--mut);margin-top:3px}
+.tag{display:inline-block;background:var(--tagbg);color:var(--tagfg);border-radius:6px;padding:1px 8px;font-size:.75rem;margin-right:6px}
+.b-r{background:#ffe0e0;color:#b00020}.b-o{background:#ffecd0;color:#9a5200}.b-g{background:#dff5e6;color:#14693a}.b-x{background:#e6e6e6;color:#666}
+[data-theme=dark] .b-r{background:#4a1d24;color:#ffb4bd}[data-theme=dark] .b-o{background:#4a3414;color:#ffd08a}[data-theme=dark] .b-g{background:#173a27;color:#9be6b8}[data-theme=dark] .b-x{background:#333;color:#bbb}
+.acts{display:flex;gap:6px;margin-top:6px}
+.ib{border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:2px 8px;font-size:.9rem}.ib:hover{background:var(--tagbg)}
+.wx{display:flex;gap:14px;align-items:center}.wx .big{font-size:3rem}.wx .t{font-size:2rem;font-weight:700}
+.fc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.fc div{flex:1;min-width:90px;background:var(--fc);border-radius:10px;padding:8px;text-align:center;font-size:.85rem}
+.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}
+.hl{text-decoration:none;color:var(--ink);background:var(--fc);border-radius:10px;padding:8px;text-align:center;display:flex;flex-direction:column;gap:2px;transition:.15s}.hl:hover{transform:scale(1.05)}
+.hl span{font-size:1.5rem}.hl b{font-size:1.1rem;color:#d32f2f}.hl small{color:var(--mut);font-size:.75rem}
+.ai{grid-column:1/-1}
+#log{height:240px;overflow:auto;background:var(--log);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:8px 12px;border-radius:12px;white-space:pre-line;line-height:1.45}
+.bot{background:#e6f4ea;align-self:flex-start;color:#14341f}.me{background:#fde7c8;align-self:flex-end;color:#3a2600}
+.row{display:flex;gap:8px;margin-top:10px}
+.row input{flex:1;padding:10px 12px;border:2px solid var(--line);border-radius:10px;font:inherit;background:var(--inp);color:var(--ink)}
+.row button{background:var(--bl);color:#fff;border:0;border-radius:10px;padding:0 20px;font-weight:600}.row .mic{background:#7a4bd6;padding:0 14px}
+.row .spk{background:#2a6fdb;padding:0 12px}.row .spk.off{background:#8a93a6}
+.row .mic.on{background:#d32f2f;animation:pl 1.2s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 #d32f2f88}100%{box-shadow:0 0 0 12px #d32f2f00}}
+#vs{min-height:1.2em;margin-top:6px;font-size:.85rem;color:var(--mut)}
+.sug .clr{border-color:#d32f2f;color:#d32f2f;margin-left:auto}.sug .clr:hover{background:#d32f2f;color:#fff}
+.wxb{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.8rem;color:var(--mut)}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.sug .chip{font-size:.85rem;padding:4px 10px;border-color:var(--bl)}
+.adm{grid-column:1/-1}
+.frm{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.frm input,.frm select{padding:8px 10px;border:2px solid var(--line);border-radius:10px;font:inherit;background:var(--inp);color:var(--ink)}.frm .wide{flex:1;min-width:220px}
+.pri{background:var(--gr);color:#fff;border:0;border-radius:10px;padding:8px 18px;font-weight:600}
+.adm h3{font-size:1rem;margin:6px 0}
+footer{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;text-align:center;color:var(--mut);font-size:.8rem;padding:14px}
+.qrbox{display:flex;flex-direction:column;align-items:center;gap:4px}#qr{background:#fff;padding:4px;border-radius:6px;min-height:0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:#222;color:#fff;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:9;max-width:90vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="emb">🏛️</div><div><h1 id="title"></h1><p id="sub"></p></div></div>
+  <div class="right">
+    <span class="net" id="net" hidden></span>
+    <div class="tools">
+      <button class="ico" id="th" data-th="1" aria-label="Dark or light mode">🌙</button>
+      <button class="ico" data-fs="-1" aria-label="Smaller text">A-</button>
+      <button class="ico" data-fs="1" aria-label="Larger text">A+</button>
+      <button class="ico" data-ad="1" aria-label="Admin">🔐</button>
+    </div>
+    <div class="clock"><span id="time"></span><small id="date"></small></div>
+  </div>
+</header>
+<div class="bar">
+  <div class="grp" id="offices"></div>
+  <div class="grp lang" id="langs"></div>
+</div>
+<div class="sbox"><input id="srch" type="search" autocomplete="off"></div>
+<section class="stats" id="stats"></section>
+<div class="cd" id="cd"></div>
+<div class="tick"><span id="tick"></span></div>
+<main>
+  <section class="card" style="--c:var(--sf)"><h2 id="h-ann"></h2><div id="ann"></div></section>
+  <section class="card" style="--c:var(--bl)"><h2 id="h-meet"></h2><div id="meet"></div></section>
+  <section class="card" style="--c:var(--gr)"><h2 id="h-sch"></h2><div id="sch"></div></section>
+  <section class="card" style="--c:var(--pk)"><h2 id="h-ten"></h2><div id="ten"></div></section>
+  <section class="card" style="--c:#12a0b5"><h2 id="h-wx"></h2><div id="wx"></div></section>
+  <section class="card" style="--c:#d32f2f"><h2 id="h-help"></h2><div class="hg" id="help"></div></section>
+  <section class="card ai" style="--c:#7a4bd6"><h2 id="h-ai"></h2>
+    <div class="sug" id="sug"></div><div id="log"></div>
+    <div class="row"><input id="q" autocomplete="off"><button class="mic" id="mic" data-mic="1" aria-pressed="false">🎤</button><button class="spk" id="spk" data-spk="1" aria-pressed="true">🔊</button><button id="send" data-send="1"></button></div>
+    <div id="vs" aria-live="polite"></div>
+  </section>
+  <section class="card adm" id="adm" hidden style="--c:#555"><h2 id="h-adm"></h2>
+    <div class="frm">
+      <select id="a-type"><option value="ann"></option><option value="meet"></option><option value="ten"></option></select>
+      <select id="a-off"><option value="bg"></option></select>
+      <input type="date" id="a-d"><input type="time" id="a-tm"><input id="a-a" autocomplete="off">
+      <input id="a-t" class="wide" autocomplete="off"><button class="pri" id="a-add" data-add="1"></button>
+    </div>
+    <h3 id="h-addl"></h3><div id="a-list"></div>
+  </section>
+</main>
+<footer>
+  <span id="foot"></span>
+  <div class="qrbox"><div id="qr"></div><small id="qrl"></small></div>
+</footer>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ========= EDIT THIS DATA TO UPDATE THE BOARD =========
+   o: bg = Belagumba Gram Panchayat
+   Text arrays are in order: [English, Kannada, Hindi, Telugu, Tamil, Malayalam, Bengali]  */
+const D={"ann": [{"o": "bg", "d": "2026-12-15", "t": ["Gram Sabha on 15 December – all villagers invited", "ಡಿಸೆಂಬರ್ 15 ರಂದು ಗ್ರಾಮ ಸಭೆ – ಎಲ್ಲಾ ಗ್ರಾಮಸ್ಥರಿಗೆ ಆಹ್ವಾನ", "15 दिसंबर को ग्राम सभा – सभी ग्रामीण आमंत्रित", "డిసెంబర్ 15న గ్రామ సభ – గ్రామస్తులందరికీ ఆహ్వానం", "டிசம்பர் 15 அன்று கிராம சபை – அனைத்து கிராமவாசிகளுக்கும் அழைப்பு", "ഡിസംബർ 15-ന് ഗ്രാമസഭ – എല്ലാ ഗ്രാമവാസികൾക്കും ക്ഷണം", "১৫ ডিসেম্বর গ্রামসভা – সব গ্রামবাসীর আমন্ত্রণ"]}, {"o": "bg", "d": "2026-12-08", "t": ["Free health camp at Primary Health Centre", "ಪ್ರಾಥಮಿಕ ಆರೋಗ್ಯ ಕೇಂದ್ರದಲ್ಲಿ ಉಚಿತ ಆರೋಗ್ಯ ಶಿಬಿರ", "प्राथमिक स्वास्थ्य केंद्र में निःशुल्क स्वास्थ्य शिविर", "ప్రాథమిక ఆరోగ్య కేంద్రంలో ఉచిత ఆరోగ్య శిబిరం", "ஆரம்ப சுகாதார நிலையத்தில் இலவச மருத்துவ முகாம்", "പ്രാഥമികാരോഗ്യ കേന്ദ്രത്തിൽ സൗജന്യ ആരോഗ്യ ക്യാമ്പ്", "প্রাথমিক স্বাস্থ্যকেন্দ্রে বিনামূল্যে স্বাস্থ্য শিবির"]}], "meet": [{"o": "bg", "d": "2026-12-15", "tm": "10:30", "t": ["Gram Sabha", "ಗ್ರಾಮ ಸಭೆ", "ग्राम सभा", "గ్రామ సభ", "கிராம சபை", "ഗ്രാമസഭ", "গ্রামসভা"]}], "sch": [{"o": "bg", "n": 412, "a": "₹ 8.6 L", "t": ["MGNREGA (Employment Guarantee)", "ಮನರೇಗಾ (ಉದ್ಯೋಗ ಖಾತರಿ)", "मनरेगा (रोज़गार गारंटी)", "ఉపాధి హామీ (ఎంజీఎన్ఆర్ఈజీఏ)", "எம்ஜிஎன்ஆர்இஜிஏ (வேலை உறுதித் திட்டம்)", "എംജിഎൻആർഇജിഎ (തൊഴിലുറപ്പ് പദ്ധതി)", "এমজিএনআরইজিএ (কর্মসংস্থান নিশ্চয়তা)"]}, {"o": "bg", "n": 34, "a": "₹ 40.8 L", "t": ["PM Awas Yojana (Gramin)", "ಪ್ರಧಾನ ಮಂತ್ರಿ ಆವಾಸ್ ಯೋಜನೆ (ಗ್ರಾಮೀಣ)", "प्रधानमंत्री आवास योजना (ग्रामीण)", "ప్రధాన మంత్రి ఆవాస్ యోజన (గ్రామీణ)", "பிரதமர் வீட்டுவசதித் திட்டம் (ஊரகம்)", "പ്രധാനമന്ത്രി ആവാസ് യോജന (ഗ്രാമീണ)", "প্রধানমন্ত্রী আবাস যোজনা (গ্রামীণ)"]}], "ten": [{"o": "bg", "d": "2026-12-20", "a": "₹ 4.5 L", "t": ["Cement concrete road, Ward 3", "ವಾರ್ಡ್ 3 ರಲ್ಲಿ ಸಿಮೆಂಟ್ ಕಾಂಕ್ರೀಟ್ ರಸ್ತೆ ನಿರ್ಮಾಣ", "वार्ड 3 में सीमेंट कंक्रीट सड़क निर्माण", "వార్డు 3లో సిమెంట్ కాంక్రీట్ రోడ్డు నిర్మాణం", "வார்டு 3-ல் சிமெண்ட் கான்கிரீட் சாலை அமைப்பு", "വാർഡ് 3-ൽ സിമന്റ് കോൺക്രീറ്റ് റോഡ് നിർമ്മാണം", "ওয়ার্ড ৩-এ সিমেন্ট কংক্রিটের রাস্তা নির্মাণ"]}]};
+const O={"bg": ["Belagumba Gram Panchayat", "ಬೆಳಗುಂಬ ಗ್ರಾಮ ಪಂಚಾಯಿತಿ", "बेलागुंबा ग्राम पंचायत", "బెళగుంబ గ్రామ పంచాయతీ", "பெலகும்பா கிராம பஞ்சாயத்து", "ബെലഗുംബ ഗ്രാമപഞ്ചായത്ത്", "বেলাগুম্বা গ্রাম পঞ্চায়েত"]};
+const LN=['English','ಕನ್ನಡ','हिन्दी','తెలుగు','தமிழ்','മലയാളം','বাংলা'],LC=['en-IN','kn-IN','hi-IN','te-IN','ta-IN','ml-IN','bn-IN'];
+const U={
+title:['Digital Noticeboard','ಡಿಜಿಟಲ್ ಸೂಚನಾ ಫಲಕ','डिजिटल सूचना पट्ट','డిజిటల్ నోటీసు బోర్డు'],
+ann:['Official Announcements','ಅಧಿಕೃತ ಪ್ರಕಟಣೆಗಳು','आधिकारिक घोषणाएँ','అధికారిక ప్రకటనలు'],
+meet:['Meeting Schedule','ಸಭೆಗಳ ವೇಳಾಪಟ್ಟಿ','बैठकों की समय-सारणी','సమావేశాల షెడ్యూల్'],
+sch:['Welfare Scheme Records','ಕಲ್ಯಾಣ ಯೋಜನೆ ದಾಖಲೆಗಳು','कल्याण योजना रिकॉर्ड','సంక్షేమ పథకాల రికార్డులు'],
+ten:['Tender Notices','ಟೆಂಡರ್ ಪ್ರಕಟಣೆಗಳು','निविदा सूचनाएँ','టెండర్ నోటీసులు'],
+ai:['AI Assistant','AI ಸಹಾಯಕ','AI सहायक','AI సహాయకుడు'],
+ben:['Beneficiaries','ಫಲಾನುಭವಿಗಳು','लाभार्थी','లబ్ధిదారులు'],
+amt:['Disbursed','ವಿತರಣೆ','वितरित','పంపిణీ'],
+last:['Last date','ಕೊನೆಯ ದಿನಾಂಕ','अंतिम तिथि','చివరి తేదీ'],
+est:['Estimate','ಅಂದಾಜು','अनुमान','అంచనా'],
+hum:['Humidity','ಆರ್ದ್ರತೆ','नमी','తేమ'],
+wind:['Wind','ಗಾಳಿ','हवा','గాలి'],
+rain:['Rain chance','ಮಳೆ ಸಾಧ್ಯತೆ','बारिश संभावना','వర్ష అవకాశం'],
+ph:['Ask your question…','ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಕೇಳಿ…','अपना प्रश्न पूछें…','మీ ప్రశ్న అడగండి…'],
+send:['Ask','ಕೇಳಿ','पूछें','అడగండి'],
+hello:['Namaste! Ask me about announcements, meetings, welfare schemes, tenders or weather.','ನಮಸ್ಕಾರ! ಪ್ರಕಟಣೆಗಳು, ಸಭೆಗಳು, ಕಲ್ಯಾಣ ಯೋಜನೆಗಳು, ಟೆಂಡರ್ ಅಥವಾ ಹವಾಮಾನದ ಬಗ್ಗೆ ಕೇಳಿ.','नमस्ते! घोषणाओं, बैठकों, कल्याण योजनाओं, निविदाओं या मौसम के बारे में पूछें।','నమస్కారం! ప్రకటనలు, సమావేశాలు, సంక్షేమ పథకాలు, టెండర్లు లేదా వాతావరణం గురించి అడగండి.'],
+unk:['Sorry, I can only answer about announcements, meetings, welfare schemes, tenders and weather.','ಕ್ಷಮಿಸಿ, ನಾನು ಪ್ರಕಟಣೆ, ಸಭೆ, ಯೋಜನೆ, ಟೆಂಡರ್ ಮತ್ತು ಹವಾಮಾನದ ಬಗ್ಗೆ ಮಾತ್ರ ಉತ್ತರಿಸಬಲ್ಲೆ.','क्षमा करें, मैं केवल घोषणाओं, बैठकों, योजनाओं, निविदाओं और मौसम के बारे में उत्तर दे सकता हूँ।','క్షమించండి, నేను ప్రకటనలు, సమావేశాలు, పథకాలు, టెండర్లు, వాతావరణం గురించి మాత్రమే చెప్పగలను.'],
+nowx:['Weather is unavailable right now (internet needed).','ಹವಾಮಾನ ಮಾಹಿತಿ ಈಗ ಲಭ್ಯವಿಲ್ಲ (ಇಂಟರ್ನೆಟ್ ಬೇಕು).','मौसम की जानकारी अभी उपलब्ध नहीं है (इंटरनेट आवश्यक)।','వాతావరణ సమాచారం ప్రస్తుతం అందుబాటులో లేదు (ఇంటర్నెట్ అవసరం).'],
+none:['No records for this office.','ಈ ಕಚೇರಿಗೆ ದಾಖಲೆಗಳಿಲ್ಲ.','इस कार्यालय के लिए कोई रिकॉर्ड नहीं।','ఈ కార్యాలయానికి రికార్డులు లేవు.'],
+foot:['Sample data – update the DATA section in index.html','ಮಾದರಿ ಡೇಟಾ – index.html ನ DATA ವಿಭಾಗ ನವೀಕರಿಸಿ','नमूना डेटा – index.html के DATA भाग को अपडेट करें','నమూనా డేటా – index.html లోని DATA భాగాన్ని నవీకరించండి']};
+const WX=[['☀️',['Clear sky','ಶುಭ್ರ ಆಕಾಶ','साफ़ आसमान','నిర్మలమైన ఆకాశం']],['⛅',['Partly cloudy','ಭಾಗಶಃ ಮೋಡ','आंशिक बादल','పాక్షికంగా మేఘావృతం']],['🌫️',['Foggy','ಮಂಜು','कोहरा','పొగమంచు']],['🌧️',['Rainy','ಮಳೆ','बारिश','వర్షం']],['⛈️',['Thunderstorm','ಗುಡುಗು ಸಹಿತ ಮಳೆ','आंधी-बारिश','ఉరుములతో వర్షం']]];
+const wxi=c=>c==0?0:c<4?1:c<50?2:c<95?3:4;
+/* keywords in all four languages */
+const K={ann:['announce','notice','news','ಪ್ರಕಟಣೆ','ಸೂಚನೆ','घोषणा','सूचना','ప్రకటన','నోటీసు'],
+meet:['meet','schedule','sabha','ಸಭೆ','ವೇಳಾ','बैठक','सभा','समय','సమావేశ','సభ','షెడ్యూల్'],
+sch:['scheme','welfare','pension','beneficiar','yojana','mgnrega','ಯೋಜನೆ','ಕಲ್ಯಾಣ','ಫಲಾನುಭವಿ','ಪಿಂಚಣಿ','योजना','कल्याण','लाभार्थी','पेंशन','పథక','సంక్షేమ','లబ్ధి','పింఛన్'],
+ten:['tender','bid','contract','ಟೆಂಡರ್','ಗುತ್ತಿಗೆ','निविदा','टेंडर','టెండర్','టెండరు'],
+wx:['weather','rain','temperature','climate','ಹವಾಮಾನ','ಮಳೆ','ತಾಪಮಾನ','मौसम','बारिश','तापमान','వాతావరణ','వర్ష','ఉష్ణోగ్రత']};
+
+
+/* ================= EXTRA TEXT (English, Kannada, Hindi, Telugu) ================= */
+Object.assign(U,{
+ai:['Smart Assistant','ಸ್ಮಾರ್ಟ್ ಸಹಾಯಕ','स्मार्ट सहायक','స్మార్ట్ సహాయకుడు'],
+hello:['Namaste! Ask me about announcements, meetings, schemes, tenders, weather or helplines. You can also tap 🎤 and speak.','ನಮಸ್ಕಾರ! ಪ್ರಕಟಣೆ, ಸಭೆ, ಯೋಜನೆ, ಟೆಂಡರ್, ಹವಾಮಾನ ಅಥವಾ ಸಹಾಯವಾಣಿ ಬಗ್ಗೆ ಕೇಳಿ. 🎤 ಒತ್ತಿ ಮಾತನಾಡಿಯೂ ಕೇಳಬಹುದು.','नमस्ते! घोषणाओं, बैठकों, योजनाओं, निविदाओं, मौसम या हेल्पलाइन के बारे में पूछें। 🎤 दबाकर बोल भी सकते हैं।','నమస్కారం! ప్రకటనలు, సమావేశాలు, పథకాలు, టెండర్లు, వాతావరణం లేదా హెల్ప్‌లైన్ గురించి అడగండి. 🎤 నొక్కి మాట్లాడి కూడా అడగవచ్చు.'],
+unk:['Sorry, I can answer about announcements, meetings, welfare schemes, tenders, weather and helplines.','ಕ್ಷಮಿಸಿ, ನಾನು ಪ್ರಕಟಣೆ, ಸಭೆ, ಯೋಜನೆ, ಟೆಂಡರ್, ಹವಾಮಾನ ಮತ್ತು ಸಹಾಯವಾಣಿ ಬಗ್ಗೆ ಮಾತ್ರ ಉತ್ತರಿಸಬಲ್ಲೆ.','क्षमा करें, मैं घोषणाओं, बैठकों, योजनाओं, निविदाओं, मौसम और हेल्पलाइन के बारे में ही उत्तर दे सकता हूँ।','క్షమించండి, నేను ప్రకటనలు, సమావేశాలు, పథకాలు, టెండర్లు, వాతావరణం, హెల్ప్‌లైన్‌ల గురించి మాత్రమే చెప్పగలను.'],
+foot:['Sample data – edit the DATA section in index.html or use the 🔐 Admin button to add notices','ಮಾದರಿ ಡೇಟಾ – index.html ನ DATA ವಿಭಾಗ ನವೀಕರಿಸಿ ಅಥವಾ 🔐 ನಿರ್ವಾಹಕ ಬಟನ್ ಬಳಸಿ ಸೂಚನೆ ಸೇರಿಸಿ','नमूना डेटा – index.html के DATA भाग को अपडेट करें या 🔐 एडमिन बटन से सूचना जोड़ें','నమూనా డేటా – index.html లోని DATA భాగాన్ని నవీకరించండి లేదా 🔐 అడ్మిన్ బటన్‌తో నోటీసు జోడించండి'],
+help:['Emergency & Helplines','ತುರ್ತು ಮತ್ತು ಸಹಾಯವಾಣಿ','आपातकालीन एवं हेल्पलाइन','అత్యవసర మరియు హెల్ప్‌లైన్‌లు'],
+police:['Police','ಪೊಲೀಸ್','पुलिस','పోలీసు'],
+amb:['Ambulance','ಆಂಬ್ಯುಲೆನ್ಸ್','एम्बुलेंस','అంబులెన్స్'],
+fire:['Fire','ಅಗ್ನಿಶಾಮಕ','दमकल','అగ్నిమాపక'],
+women:['Women Helpline','ಮಹಿಳಾ ಸಹಾಯವಾಣಿ','महिला हेल्पलाइन','మహిళా హెల్ప్‌లైన్'],
+child:['Child Helpline','ಮಕ್ಕಳ ಸಹಾಯವಾಣಿ','बाल हेल्पलाइन','పిల్లల హెల్ప్‌లైన్'],
+kisan:['PM-KISAN Helpline','ಪಿಎಂ-ಕಿಸಾನ್ ಸಹಾಯವಾಣಿ','पीएम-किसान हेल्पलाइन','పీఎం-కిసాన్ హెల్ప్‌లైన్'],
+senior:['Senior Citizens','ಹಿರಿಯ ನಾಗರಿಕರು','वरिष्ठ नागरिक','సీనియర్ సిటిజన్లు'],
+sph:['Search notices…','ಸೂಚನೆಗಳನ್ನು ಹುಡುಕಿ…','सूचनाएँ खोजें…','నోటీసులు వెతకండి…'],
+stN:['Notices','ಪ್ರಕಟಣೆಗಳು','सूचनाएँ','ప్రకటనలు'],
+stM:['Upcoming Meetings','ಮುಂಬರುವ ಸಭೆಗಳು','आगामी बैठकें','రాబోయే సమావేశాలు'],
+stT:['Open Tenders','ಮುಕ್ತ ಟೆಂಡರ್‌ಗಳು','खुली निविदाएँ','తెరిచిన టెండర్లు'],
+next:['Next event','ಮುಂದಿನ ಕಾರ್ಯಕ್ರಮ','अगला कार्यक्रम','తదుపరి కార్యక్రమం'],
+nonext:['No upcoming events','ಮುಂಬರುವ ಕಾರ್ಯಕ್ರಮಗಳಿಲ್ಲ','कोई आगामी कार्यक्रम नहीं','రాబోయే కార్యక్రమాలు లేవు'],
+dd:['days','ದಿನ','दिन','రోజులు'],hh:['hrs','ಗಂ','घं','గం'],mm:['min','ನಿಮಿ','मिन','నిమి'],ss:['sec','ಸೆಕೆ','सेक','సెక'],
+today:['Today','ಇಂದು','आज','ఈ రోజు'],tmr:['Tomorrow','ನಾಳೆ','कल','రేపు'],
+dl:['days left','ದಿನ ಬಾಕಿ','दिन शेष','రోజులు మిగిలాయి'],
+exp:['Expired','ಮುಗಿದಿದೆ','समाप्त','ముగిసింది'],
+adm:['Admin – Add Notice','ನಿರ್ವಾಹಕ – ಸೂಚನೆ ಸೇರಿಸಿ','एडमिन – सूचना जोड़ें','అడ్మిన్ – నోటీసు జోడించండి'],
+txt:['Notice text (shown in all languages)','ಸೂಚನೆ ಪಠ್ಯ (ಎಲ್ಲಾ ಭಾಷೆಗಳಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ)','सूचना पाठ (सभी भाषाओं में दिखेगा)','నోటీసు పాఠ్యం (అన్ని భాషల్లో కనిపిస్తుంది)'],
+am:['Amount (e.g. ₹ 2 L)','ಮೊತ್ತ (ಉದಾ. ₹ 2 L)','राशि (जैसे ₹ 2 L)','మొత్తం (ఉదా. ₹ 2 L)'],
+add:['Add','ಸೇರಿಸಿ','जोड़ें','జోడించండి'],
+del:['Delete','ಅಳಿಸಿ','हटाएँ','తొలగించు'],
+added:['Notice added','ಸೂಚನೆ ಸೇರಿಸಲಾಗಿದೆ','सूचना जोड़ी गई','నోటీసు జోడించబడింది'],
+fill:['Please fill the text and date','ದಯವಿಟ್ಟು ಪಠ್ಯ ಮತ್ತು ದಿನಾಂಕ ಭರ್ತಿ ಮಾಡಿ','कृपया पाठ और तिथि भरें','దయచేసి పాఠ్యం మరియు తేదీ నింపండి'],
+addl:['Notices added by admin','ನಿರ್ವಾಹಕರು ಸೇರಿಸಿದ ಸೂಚನೆಗಳು','एडमिन द्वारा जोड़ी गई सूचनाएँ','అడ్మిన్ జోడించిన నోటీసులు'],
+novoice:['Voice for this language is not installed on this device','ಈ ಭಾಷೆಯ ಧ್ವನಿ ಈ ಸಾಧನದಲ್ಲಿ ಇಲ್ಲ','इस भाषा की आवाज़ इस डिवाइस पर उपलब्ध नहीं है','ఈ భాష వాయిస్ ఈ పరికరంలో లేదు'],
+nomic:['Voice input is not supported in this browser','ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಬೆಂಬಲಿತವಿಲ್ಲ','इस ब्राउज़र में वॉइस इनपुट समर्थित नहीं है','ఈ బ్రౌజర్‌లో వాయిస్ ఇన్‌పుట్ సపోర్ట్ లేదు'],
+listening:['Listening…','ಆಲಿಸುತ್ತಿದೆ…','सुन रहा है…','వింటోంది…'],
+offline:['Offline mode','ಆಫ್‌ಲೈನ್ ಮೋಡ್','ऑफ़लाइन मोड','ఆఫ్‌లైన్ మోడ్'],
+qr:['Scan to open on phone','ಫೋನ್‌ನಲ್ಲಿ ತೆರೆಯಲು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ','फ़ोन पर खोलने के लिए स्कैन करें','ఫోన్‌లో తెరవడానికి స్కాన్ చేయండి'],
+share:['Share on WhatsApp','ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಹಂಚಿ','व्हाट्सऐप पर साझा करें','వాట్సాప్‌లో షేర్ చేయండి'],
+listen:['Read aloud','ಓದಿ ಹೇಳಿ','पढ़कर सुनाएँ','చదివి వినిపించండి'],
+found:['Matching notices','ಹೊಂದುವ ಸೂಚನೆಗಳು','मिलते-जुलते नोटिस','సరిపోలే నోటీసులు']});
+K.help=['help','emergency','helpline','police','ambulance','fire','phone','contact','ತುರ್ತು','ಸಹಾಯ','ಪೊಲೀಸ್','ಆಂಬ್ಯುಲೆನ್ಸ್','आपातकाल','हेल्पलाइन','पुलिस','एम्बुलेंस','सहायता','అత్యవసర','హెల్ప్','పోలీసు','అంబులెన్స్'];
+
+Object.assign(U,{
+micon:['Mic ON – tap to turn off','ಮೈಕ್ ಆನ್ – ಆಫ್ ಮಾಡಲು ಒತ್ತಿ','माइक चालू – बंद करने के लिए दबाएँ','మైక్ ఆన్ – ఆఫ్ చేయడానికి నొక్కండి'],
+micoff:['Mic OFF – tap to turn on','ಮೈಕ್ ಆಫ್ – ಆನ್ ಮಾಡಲು ಒತ್ತಿ','माइक बंद – चालू करने के लिए दबाएँ','మైక్ ఆఫ్ – ఆన్ చేయడానికి నొక్కండి'],
+micden:['Microphone permission denied. Allow it in browser settings.','ಮೈಕ್ರೋಫೋನ್ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಬ್ರೌಸರ್ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ಅನುಮತಿಸಿ.','माइक्रोफ़ोन की अनुमति नहीं मिली। ब्राउज़र सेटिंग में अनुमति दें।','మైక్రోఫోన్ అనుమతి నిరాకరించబడింది. బ్రౌజర్ సెట్టింగ్‌లలో అనుమతించండి.'],
+spkon:['Voice replies ON','ಧ್ವನಿ ಉತ್ತರ ಆನ್','आवाज़ में उत्तर चालू','వాయిస్ సమాధానాలు ఆన్'],
+spkoff:['Voice replies OFF','ಧ್ವನಿ ಉತ್ತರ ಆಫ್','आवाज़ में उत्तर बंद','వాయిస్ సమాధానాలు ఆఫ్']});
+
+Object.assign(U,{
+clr:['Clear chat','ಚಾಟ್ ಅಳಿಸಿ','चैट साफ़ करें','చాట్ క్లియర్ చేయండి'],
+wxload:['Loading weather…','ಹವಾಮಾನ ಲೋಡ್ ಆಗುತ್ತಿದೆ…','मौसम लोड हो रहा है…','వాతావరణం లోడ్ అవుతోంది…'],
+wxretry:['Refresh weather','ಹವಾಮಾನ ನವೀಕರಿಸಿ','मौसम रीफ़्रेश करें','వాతావరణం రిఫ్రెష్ చేయండి'],
+wxupd:['Updated','ನವೀಕರಿಸಲಾಗಿದೆ','अपडेट','నవీకరించబడింది'],
+wxold:['Showing last saved data – will refresh when internet works','ಕೊನೆಯ ಉಳಿಸಿದ ಮಾಹಿತಿ ತೋರಿಸಲಾಗುತ್ತಿದೆ – ಇಂಟರ್ನೆಟ್ ಬಂದಾಗ ನವೀಕರಿಸಲಾಗುವುದು','आख़िरी सहेजा डेटा दिखा रहे हैं – इंटरनेट आने पर अपडेट होगा','చివరిగా సేవ్ చేసిన సమాచారం చూపిస్తోంది – ఇంటర్నెట్ రాగానే నవీకరించబడుతుంది']});
+
+/* ================= TAMIL / MALAYALAM / BENGALI ================= */
+Object.assign(U,{sub:["Belagumba Gram Panchayat", "ಬೆಳಗುಂಬ ಗ್ರಾಮ ಪಂಚಾಯಿತಿ", "बेलागुंबा ग्राम पंचायत", "బెళగుంబ గ్రామ పంచాయతీ", "பெலகும்பா கிராம பஞ்சாயத்து", "ബെലഗുംബ ഗ്രാമപഞ്ചായത്ത്", "বেলাগুম্বா গ্রাম পঞ্চায়েত"],wx:["Weather – Belagumba", "ಹವಾಮಾನ – ಬೆಳಗುಂಬ", "मौसम – बेलागुंबा", "వాతావరణం – బెళగుంబ", "வானிலை – பெலகும்பா", "കാലാവസ്ഥ – ബെലഗുംബ", "আবহাওয়া – বেলাগুম্বা"]});
+const T3={"title": ["டிஜிட்டல் அறிவிப்புப் பலகை", "ഡിജിറ്റൽ നോട്ടീസ് ബോർഡ്", "ডিজিটাল নোটিশ বোর্ড"], "ann": ["அதிகாரப்பூர்வ அறிவிப்புகள்", "ഔദ്യോഗിക അറിയിപ്പുകൾ", "সরকারি ঘোষণা"], "meet": ["கூட்ட அட்டவணை", "യോഗ ഷെഡ്യൂൾ", "সভার সময়সূচি"], "sch": ["நலத்திட்டப் பதிவுகள்", "ക്ഷേമ പദ്ധതി രേഖകൾ", "কল্যাণ প্রকল্পের নথি"], "ten": ["டெண்டர் அறிவிப்புகள்", "ടെണ്ടർ അറിയിപ്പുകൾ", "টেন্ডার বিজ্ঞপ্তি"], "ai": ["ஸ்மார்ட் உதவியாளர்", "സ്മാർട്ട് അസിസ്റ്റന്റ്", "স্মার্ট সহকারী"], "ben": ["பயனாளிகள்", "ഗുണഭോക്താക്കൾ", "সুবিধাভোগী"], "amt": ["வழங்கப்பட்டது", "വിതരണം ചെയ്തത്", "বিতরণ"], "last": ["கடைசி தேதி", "അവസാന തീയതി", "শেষ তারিখ"], "est": ["மதிப்பீடு", "എസ്റ്റിമേറ്റ്", "প্রাক্কলন"], "hum": ["ஈரப்பதம்", "ഈർപ്പം", "আর্দ্রতা"], "wind": ["காற்று", "കാറ്റ്", "বাতাস"], "rain": ["மழை வாய்ப்பு", "മഴ സാധ്യത", "বৃষ্টির সম্ভাবনা"], "ph": ["உங்கள் கேள்வியைக் கேளுங்கள்…", "നിങ്ങളുടെ ചോദ്യം ചോദിക്കൂ…", "আপনার প্রশ্ন লিখুন…"], "send": ["கேள்", "ചോദിക്കൂ", "জিজ্ঞাসা"], "hello": ["வணக்கம்! அறிவிப்புகள், கூட்டங்கள், திட்டங்கள், டெண்டர்கள், வானிலை அல்லது உதவி எண்கள் பற்றிக் கேளுங்கள். 🎤 அழுத்திப் பேசியும் கேட்கலாம்.", "നമസ്കാരം! അറിയിപ്പുകൾ, യോഗങ്ങൾ, പദ്ധതികൾ, ടെണ്ടറുകൾ, കാലാവസ്ഥ, ഹെൽപ്‌ലൈൻ എന്നിവയെക്കുറിച്ച് ചോദിക്കൂ. 🎤 അമർത്തി സംസാരിച്ചും ചോദിക്കാം.", "নমস্কার! ঘোষণা, সভা, প্রকল্প, টেন্ডার, আবহাওয়া বা হেল্পলাইন সম্পর্কে জিজ্ঞাসা করুন। 🎤 চেপে কথা বলেও জিজ্ঞাসা করতে পারেন।"], "unk": ["மன்னிக்கவும், அறிவிப்புகள், கூட்டங்கள், நலத்திட்டங்கள், டெண்டர்கள், வானிலை, உதவி எண்கள் பற்றி மட்டுமே என்னால் பதிலளிக்க முடியும்.", "ക്ഷമിക്കണം, അറിയിപ്പുകൾ, യോഗങ്ങൾ, ക്ഷേമ പദ്ധതികൾ, ടെണ്ടറുകൾ, കാലാവസ്ഥ, ഹെൽപ്‌ലൈൻ എന്നിവയെക്കുറിച്ച് മാത്രമേ എനിക്ക് മറുപടി നൽകാൻ കഴിയൂ.", "দুঃখিত, আমি শুধু ঘোষণা, সভা, কল্যাণ প্রকল্প, টেন্ডার, আবহাওয়া ও হেল্পলাইন সম্পর্কে উত্তর দিতে পারি।"], "nowx": ["வானிலைத் தகவல் இப்போது கிடைக்கவில்லை (இணையம் தேவை).", "കാലാവസ്ഥ വിവരം ഇപ്പോൾ ലഭ്യമല്ല (ഇന്റർനെറ്റ് വേണം).", "আবহাওয়ার তথ্য এখন পাওয়া যাচ্ছে না (ইন্টারনেট প্রয়োজন)।"], "none": ["இந்த அலுவலகத்துக்குப் பதிவுகள் இல்லை.", "ഈ ഓഫീസിന് രേഖകളൊന്നുമില്ല.", "এই অফিসের জন্য কোনো নথি নেই।"], "foot": ["மாதிரி தரவு – index.html இல் DATA பகுதியைப் புதுப்பிக்கவும் அல்லது 🔐 நிர்வாகி பொத்தானால் அறிவிப்பைச் சேர்க்கவும்", "സാമ്പിൾ ഡാറ്റ – index.html ലെ DATA ഭാഗം പുതുക്കുക അല്ലെങ്കിൽ 🔐 അഡ്മിൻ ബട്ടൺ ഉപയോഗിച്ച് അറിയിപ്പ് ചേർക്കുക", "নমুনা তথ্য – index.html-এর DATA অংশ আপডেট করুন বা 🔐 অ্যাডমিন বোতাম দিয়ে নোটিশ যোগ করুন"], "help": ["அவசர மற்றும் உதவி எண்கள்", "അടിയന്തര, ഹെൽപ്‌ലൈൻ നമ്പറുകൾ", "জরুরি ও হেল্পলাইন"], "police": ["காவல்துறை", "പോലീസ്", "পুলিশ"], "amb": ["ஆம்புலன்ஸ்", "ആംബുലൻസ്", "অ্যাম্বুলেন্স"], "fire": ["தீயணைப்பு", "അഗ്നിശമന സേന", "দমকল"], "women": ["மகளிர் உதவி எண்", "വനിതാ ഹെൽപ്‌ലൈൻ", "নারী হেল্পলাইন"], "child": ["குழந்தைகள் உதவி எண்", "കുട്ടികളുടെ ഹെൽപ്‌ലൈൻ", "শিশু হেল্পলাইন"], "kisan": ["பிஎம்-கிசான் உதவி எண்", "പിഎം-കിസാൻ ഹെൽപ്‌ലൈൻ", "পিএম-কিষাণ হেল্পলাইন"], "senior": ["மூத்த குடிமக்கள்", "മുതിർന്ന പൗരന്മാർ", "বরিষ্ঠ নাগরিক"], "sph": ["அறிவிப்புகளைத் தேடுக…", "അറിയിപ്പുകൾ തിരയുക…", "নোটিশ খুঁজুন…"], "stN": ["அறிவிப்புகள்", "അറിയിപ്പുകൾ", "বিজ্ঞপ্তি"], "stM": ["வரவிருக்கும் கூட்டங்கள்", "വരാനിരിക്കുന്ന യോഗങ്ങൾ", "আসন্ন সভা"], "stT": ["திறந்த டெண்டர்கள்", "തുറന്ന ടെണ്ടറുകൾ", "উন্মুক্ত টেন্ডার"], "next": ["அடுத்த நிகழ்வு", "അടുത്ത പരിപാടി", "পরবর্তী অনুষ্ঠান"], "nonext": ["வரவிருக்கும் நிகழ்வுகள் இல்லை", "വരാനിരിക്കുന്ന പരിപാടികളില്ല", "কোনো আসন্ন অনুষ্ঠান নেই"], "dd": ["நாட்கள்", "ദിവസം", "দিন"], "hh": ["மணி", "മണി", "ঘণ্টা"], "mm": ["நிமி", "മിനിറ്റ്", "মিনিট"], "ss": ["வினாடி", "സെക്കൻഡ്", "সেকেন্ড"], "today": ["இன்று", "ഇന്ന്", "আজ"], "tmr": ["நாளை", "നാളെ", "আগামীকাল"], "dl": ["நாட்கள் மீதம்", "ദിവസം ബാക്കി", "দিন বাকি"], "exp": ["காலாவதியானது", "കാലഹരണപ്പെട്ടു", "মেয়াদ শেষ"], "adm": ["நிர்வாகி – அறிவிப்பைச் சேர்", "അഡ്മിൻ – അറിയിപ്പ് ചേർക്കുക", "অ্যাডমিন – নোটিশ যোগ করুন"], "txt": ["அறிவிப்பு உரை (எல்லா மொழிகளிலும் தெரியும்)", "അറിയിപ്പ് വാചകം (എല്ലാ ഭാഷകളിലും കാണിക്കും)", "নোটিশের লেখা (সব ভাষায় দেখাবে)"], "am": ["தொகை (எ.கா. ₹ 2 L)", "തുക (ഉദാ. ₹ 2 L)", "পরিমাণ (যেমন ₹ 2 L)"], "add": ["சேர்", "ചേർക്കുക", "যোগ করুন"], "del": ["நீக்கு", "ഇല്ലാതാക്കുക", "মুছুন"], "added": ["அறிவிப்பு சேர்க்கப்பட்டது", "അറിയിപ്പ് ചേർത്തു", "নোটিশ যোগ হয়েছে"], "fill": ["உரை மற்றும் தேதியை நிரப்பவும்", "വാചകവും തീയതിയും പൂരിപ്പിക്കുക", "লেখা ও তারিখ পূরণ করুন"], "addl": ["நிர்வாகி சேர்த்த அறிவிப்புகள்", "അഡ്മിൻ ചേർത്ത അറിയിപ്പുകൾ", "অ্যাডমিনের যোগ করা নোটিশ"], "novoice": ["இந்த மொழிக்கான குரல் இந்தச் சாதனத்தில் இல்லை", "ഈ ഭാഷയുടെ ശബ്ദം ഈ ഉപകരണത്തിൽ ഇല്ല", "এই ভাষার ভয়েস এই ডিভাইসে নেই"], "nomic": ["இந்த உலாவியில் குரல் உள்ளீடு ஆதரிக்கப்படவில்லை", "ഈ ബ്രൗസറിൽ വോയ്സ് ഇൻപുട്ട് പിന്തുണയ്ക്കുന്നില്ല", "এই ব্রাউজারে ভয়েস ইনপুট সমর্থিত নয়"], "listening": ["கேட்கிறது…", "കേൾക്കുന്നു…", "শুনছে…"], "offline": ["ஆஃப்லைன் முறை", "ഓഫ്‌ലൈൻ മോഡ്", "অফলাইন মোড"], "qr": ["தொலைபேசியில் திறக்க ஸ்கேன் செய்க", "ഫോണിൽ തുറക്കാൻ സ്കാൻ ചെയ്യുക", "ফোনে খুলতে স্ক্যান করুন"], "share": ["வாட்ஸ்அப்பில் பகிர்", "വാട്സാപ്പിൽ പങ്കിടുക", "হোয়াটসঅ্যাপে শেয়ার করুন"], "listen": ["படித்துக் காட்டு", "വായിച്ചു കേൾപ്പിക്കുക", "পড়ে শোনান"], "found": ["பொருந்தும் அறிவிப்புகள்", "പൊരുത്തപ്പെടുന്ന അറിയിപ്പുകൾ", "মিলে যাওয়া নোটিশ"], "micon": ["மைக் இயக்கத்தில் – அணைக்க தட்டவும்", "മൈക്ക് ഓൺ – ഓഫ് ചെയ്യാൻ അമർത്തുക", "মাইক চালু – বন্ধ করতে চাপুন"], "micoff": ["மைக் அணைவில் – இயக்க தட்டவும்", "മൈക്ക് ഓഫ് – ഓണാക്കാൻ അമർത്തുക", "মাইক বন্ধ – চালু করতে চাপুন"], "micden": ["மைக்ரோஃபோன் அனுமதி மறுக்கப்பட்டது. உலாவி அமைப்புகளில் அனுமதிக்கவும்.", "മൈക്രോഫോൺ അനുമതി നിഷേധിച്ചു. ബ്രൗസർ ക്രമീകരണത്തിൽ അനുവദിക്കുക.", "মাইক্রোফোনের অনুমতি দেওয়া হয়নি। ব্রাউজার সেটিংসে অনুমতি দিন।"], "spkon": ["குரல் பதில் இயக்கத்தில்", "ശബ്ദ മറുപടി ഓൺ", "ভয়েস উত্তর চালু"], "spkoff": ["குரல் பதில் அணைவில்", "ശബ്ദ മറുപടി ഓഫ്", "ভয়েস উত্তর বন্ধ"], "clr": ["அரட்டையை அழி", "ചാറ്റ് മായ്ക്കുക", "চ্যাট মুছুন"], "wxload": ["வானிலை ஏற்றப்படுகிறது…", "കാലാവസ്ഥ ലോഡ് ചെയ്യുന്നു…", "আবহাওয়া লোড হচ্ছে…"], "wxretry": ["வானிலையைப் புதுப்பி", "കാലാവസ്ഥ പുതുക്കുക", "আবহাওয়া রিফ্রেশ করুন"], "wxupd": ["புதுப்பிக்கப்பட்டது", "പുതുക്കിയത്", "আপডেট"], "wxold": ["கடைசியாகச் சேமித்த தரவு – இணையம் வந்ததும் புதுப்பிக்கப்படும்", "അവസാനം സേവ് ചെയ്ത ഡാറ്റ – ഇന്റർനെറ്റ് വന്നാൽ പുതുക്കും", "সর্বশেষ সংরক্ষিত তথ্য – ইন্টারনেট এলে আপডেট হবে"]};
+for(const k in T3)U[k].push(...T3[k]);
+const WXN=[["தெளிவான வானம்", "തെളിഞ്ഞ ആകാശം", "পরিষ্কার আকাশ"], ["ஓரளவு மேகமூட்டம்", "ഭാഗികമായി മേഘാവൃതം", "আংশিক মেঘলা"], ["பனிமூட்டம்", "മൂടൽമഞ്ഞ്", "কুয়াশা"], ["மழை", "മഴ", "বৃষ্টি"], ["இடியுடன் மழை", "ഇടിയോടുകൂടിയ മഴ", "বজ্রসহ বৃষ্টি"]];WX.forEach((w,i)=>w[1].push(...WXN[i]));
+const KW3={"ann": ["அறிவிப்பு", "செய்தி", "അറിയിപ്പ്", "വാർത്ത", "ঘোষণা", "নোটিশ", "বিজ্ঞপ্তি"], "meet": ["கூட்டம்", "சபை", "அட்டவணை", "യോഗം", "സഭ", "ഷെഡ്യൂൾ", "সভা", "বৈঠক", "সময়সূচি"], "sch": ["திட்டம்", "நலத்", "பயனாளி", "ஓய்வூதியம்", "പദ്ധതി", "ക്ഷേമ", "ഗുണഭോക്താ", "പെൻഷൻ", "প্রকল্প", "কল্যাণ", "সুবিধাভোগী", "পেনশন"], "ten": ["டெண்டர்", "ஒப்பந்த", "ടെണ്ടർ", "കരാർ", "টেন্ডার", "চুক্তি"], "wx": ["வானிலை", "மழை", "வெப்பநிலை", "കാലാവസ്ഥ", "മഴ", "താപനില", "আবহাওয়া", "বৃষ্টি", "তাপমাত্রা"], "help": ["அவசர", "உதவி", "காவல்", "ஆம்புலன்ஸ்", "അടിയന്തര", "സഹായ", "പോലീസ്", "ആംബുലൻസ്", "জরুরি", "সাহায্য", "পুলিশ", "অ্যাম্বুলেন্স"]};for(const k in KW3)K[k].push(...KW3[k]);
+/* safety net: any missing translation falls back to English */
+Object.keys(U).forEach(k=>{for(let i=0;i<7;i++)if(!U[k][i])U[k][i]=U[k][0]});
+
+/* ================= SETTINGS ================= */
+const ICON={ann:'📢',meet:'📅',sch:'🤝',ten:'📑',wx:'🌤️',help:'🚨',ai:'💬',adm:'🔐'};
+const HL=[['🚔','police','112'],['🚑','amb','108'],['🚒','fire','101'],['👩','women','181'],['🧒','child','1098'],['🌾','kisan','155261'],['👴','senior','14567']];
+const LS={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let lang=+LS.g('lg')||0, off='bg', sq='', W=null, ACT=[], EXT={};
+try{EXT=JSON.parse(LS.g('ext'))||{}}catch(e){EXT={}}
+
+/* ================= DATA HELPERS ================= */
+const all=k=>D[k].concat((EXT[k]||[]).map((x,i)=>({...x,_e:i}))).filter(x=>O[x.o]);
+const sod=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const dleft=d=>Math.round((new Date(d+'T00:00')-sod())/864e5);
+const mt=x=>x.t.join(' ').toLowerCase();
+function vis(k,s){
+  let v=all(k).filter(x=>off==='all'||x.o===off);
+  if(s&&sq)v=v.filter(x=>(mt(x)+' '+O[x.o].join(' ').toLowerCase()).includes(sq));
+  if(k!=='sch')v.sort((a,b)=>{const ea=dleft(a.d)<0,eb=dleft(b.d)<0;return ea!==eb?(ea?1:-1):ea?b.d.localeCompare(a.d):a.d.localeCompare(b.d)});
+  return v}
+const fd=d=>new Date(d+'T00:00').toLocaleDateString(LC[lang],{day:'numeric',month:'short',year:'numeric'});
+const tag=o=>`<span class="tag">${(O[o]||O.bg)[lang]}</span>`;
+function badge(d){const n=dleft(d);let c,t;
+  if(n<0){c='b-x';t=U.exp[lang]}else if(n==0){c='b-r';t=U.today[lang]}else if(n==1){c='b-r';t=U.tmr[lang]}
+  else if(n<=3){c='b-r';t=n+' '+U.dl[lang]}else if(n<=7){c='b-o';t=n+' '+U.dl[lang]}else{c='b-g';t=n+' '+U.dl[lang]}
+  return `<span class="tag ${c}">${t}</span>`}
+function line(k,x){
+  const t=x.t[lang]||x.t[0];
+  if(k==='ann')return [t,fd(x.d)];
+  if(k==='meet')return [t,fd(x.d)+(x.tm?' • '+x.tm:'')];
+  if(k==='sch')return [t,`${U.ben[lang]}: ${x.n.toLocaleString(LC[lang])} • ${U.amt[lang]}: ${x.a}`];
+  return [t,`${U.last[lang]}: ${fd(x.d)} • ${U.est[lang]}: ${x.a||'—'}`];
+}
+function item(k,x){
+  const [a,b]=line(k,x),i=ACT.push({a,b,o:x.o})-1,ex=x.d&&dleft(x.d)<0;
+  return `<div class="item${ex?' exp':''}"><b>${esc(a)}</b><div class="meta">${tag(x.o)}${x.d?badge(x.d):''}${esc(b)}</div>
+  <div class="acts"><button class="ib" data-sp="${i}" title="${U.listen[lang]}" aria-label="${U.listen[lang]}">🔊</button><button class="ib" data-wa="${i}" title="${U.share[lang]}" aria-label="${U.share[lang]}">📲</button></div></div>`}
+function lists(){
+  ACT=[];
+  ['ann','meet','sch','ten'].forEach(k=>{const v=vis(k,1);
+    $(k).innerHTML=v.length?v.map(x=>item(k,x)).join(''):`<p class="meta">${U.none[lang]}</p>`});
+}
+
+/* ================= STATS, COUNTDOWN, TICKER ================= */
+function stats(){
+  const an=vis('ann'),me=vis('meet').filter(x=>dleft(x.d)>=0),te=vis('ten').filter(x=>dleft(x.d)>=0),be=vis('sch').reduce((s,x)=>s+x.n,0);
+  const a=[['📢',an.length,U.stN[lang]],['📅',me.length,U.stM[lang]],['📑',te.length,U.stT[lang]],['👥',be,U.ben[lang]]];
+  $('stats').innerHTML=a.map(r=>`<div class="st"><span class="si">${r[0]}</span><b class="cnt" data-n="${r[1]}">${r[1]}</b><small>${r[2]}</small></div>`).join('');
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!calm)document.querySelectorAll('.cnt').forEach(e=>{const n=+e.dataset.n,t0=performance.now();
+    (function f(t){const p=Math.min(1,(t-t0)/700);e.textContent=Math.round(n*p).toLocaleString(LC[lang]);if(p<1)requestAnimationFrame(f)})(t0)});
+}
+function nextEv(){const now=Date.now();let best=null;
+  [['meet',x=>new Date(x.d+'T'+(x.tm||'00:00'))],['ten',x=>new Date(x.d+'T23:59')]].forEach(([k,f])=>vis(k).forEach(x=>{
+    const t=f(x).getTime();if(t>now&&(!best||t<best.t))best={t,k,x}}));
+  return best}
+function cd(){
+  const n=nextEv();
+  if(!n){$('cd').innerHTML=`<span>⏳ ${U.nonext[lang]}</span>`;return}
+  let s=Math.floor((n.t-Date.now())/1000);const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+  const u=(v,l)=>`<span class="u"><b>${String(v).padStart(2,'0')}</b><small>${l}</small></span>`;
+  $('cd').innerHTML=`<div>⏳ ${U.next[lang]}: <b>${ICON[n.k]} ${esc(n.x.t[lang]||n.x.t[0])}</b> ${tag(n.x.o)}</div><div class="cdn">${u(d,U.dd[lang])}${u(h,U.hh[lang])}${u(m,U.mm[lang])}${u(s,U.ss[lang])}</div>`}
+
+/* ================= ADMIN ================= */
+function admList(){
+  const r=[];['ann','meet','ten'].forEach(k=>(EXT[k]||[]).forEach((x,i)=>r.push(
+   `<div class="item"><b>${ICON[k]} ${esc(x.t[0])}</b><div class="meta">${tag(x.o)}${x.d}${x.tm?' • '+x.tm:''}${x.a?' • '+esc(x.a):''}</div><div class="acts"><button class="chip" data-del="${k}:${i}">${U.del[lang]}</button></div></div>`)));
+  $('a-list').innerHTML=r.join('')||`<p class="meta">${U.none[lang]}</p>`}
+function addNotice(){
+  const k=$('a-type').value,t=$('a-t').value.trim(),d=$('a-d').value;
+  if(!t||!d){toast(U.fill[lang]);return}
+  const it={o:$('a-off').value,d,t:[t,t,t,t,t,t,t]};
+  if(k==='meet')it.tm=$('a-tm').value||'10:00';
+  if(k==='ten')it.a=$('a-a').value.trim()||'—';
+  (EXT[k]=EXT[k]||[]).push(it);LS.s('ext',JSON.stringify(EXT));
+  $('a-t').value='';$('a-a').value='';toast(U.added[lang]);render()}
+
+/* ================= RENDER ================= */
+function render(){
+  document.documentElement.lang=['en','kn','hi','te','ta','ml','bn'][lang];
+  ['title','sub','foot'].forEach(k=>$(k).textContent=U[k][lang]);
+  ['ann','meet','sch','ten','wx','help','ai'].forEach(k=>$('h-'+k).textContent=ICON[k]+' '+U[k][lang]);
+  $('h-adm').textContent=ICON.adm+' '+U.adm[lang];$('h-addl').textContent=U.addl[lang];
+  $('q').placeholder=U.ph[lang];$('q').setAttribute('aria-label',U.ph[lang]);$('send').textContent=U.send[lang];
+  $('srch').placeholder='🔍 '+U.sph[lang];$('srch').setAttribute('aria-label',U.sph[lang]);
+  $('offices').innerHTML=Object.keys(O).map(o=>`<button class="chip ${o===off?'on':''}" data-o="${o}">${O[o][lang]}</button>`).join('');
+  $('langs').innerHTML=LN.map((n,i)=>`<button class="chip ${i===lang?'on':''}" data-l="${i}">${n}</button>`).join('');
+  lists();stats();cd();
+  const tk=all('ann').filter(x=>dleft(x.d)>=0);
+  $('tick').textContent=(tk.length?tk:all('ann')).map(x=>'📢 '+(x.t[lang]||x.t[0])).join('     •     ');
+  $('sug').innerHTML=['ann','meet','sch','ten','wx','help'].map(k=>`<button class="chip" data-s="${k}">${ICON[k]} ${U[k][lang]}</button>`).join('')+`<button class="chip clr" data-clr="1">🧹 ${U.clr[lang]}</button>`;
+  $('help').innerHTML=HL.map(h=>`<a class="hl" href="tel:${h[2]}"><span>${h[0]}</span><b>${h[2]}</b><small>${U[h[1]][lang]}</small></a>`).join('');
+  ['ann','meet','ten'].forEach((k,i)=>$('a-type').options[i].textContent=U[k][lang]);
+  ['bg'].forEach((o,i)=>$('a-off').options[i].textContent=O[o][lang]);
+  $('a-a').placeholder=U.am[lang];$('a-t').placeholder=U.txt[lang];$('a-add').textContent=U.add[lang];
+  admList();
+  $('qrl').textContent=U.qr[lang];
+  net();qr();renderWx();micUI();spkUI();
+}
+let WXT=0,wxBusy=false,wxErr=false,wxTimer=null;
+try{const c=JSON.parse(LS.g('wxc'));if(c&&c.d&&c.d.current&&c.d.daily){W=c.d;WXT=c.t||0}}catch(e){}
+function renderWx(){
+  const btn=`<button class="chip" data-wx="1" ${wxBusy?'disabled':''}>🔄 ${U.wxretry[lang]}</button>`;
+  if(!W){$('wx').innerHTML=`<p class="meta">${wxBusy?U.wxload[lang]:U.nowx[lang]}</p><div class="wxb">${btn}</div>`;return}
+  const c=W.current,w=WX[wxi(c.weather_code)];
+  $('wx').innerHTML=`<div class="wx"><div class="big">${w[0]}</div><div><div class="t">${Math.round(c.temperature_2m)}°C</div><div>${w[1][lang]}</div></div></div>
+  <div class="meta" style="margin-top:8px">${U.hum[lang]}: ${c.relative_humidity_2m}% • ${U.wind[lang]}: ${Math.round(c.wind_speed_10m)} km/h</div>
+  <div class="fc">${W.daily.time.map((d,i)=>`<div><b>${new Date(d+'T00:00').toLocaleDateString(LC[lang],{weekday:'short',day:'numeric'})}</b><br>${WX[wxi(W.daily.weather_code[i])][0]}<br>${Math.round(W.daily.temperature_2m_max[i])}° / ${Math.round(W.daily.temperature_2m_min[i])}°<br>${U.rain[lang]}: ${W.daily.precipitation_probability_max[i]}%</div>`).join('')}</div>
+  <div class="wxb">${btn}<span>${wxBusy?U.wxload[lang]:wxErr?U.wxold[lang]:''} ${WXT?U.wxupd[lang]+': '+new Date(WXT).toLocaleTimeString(LC[lang],{hour:'2-digit',minute:'2-digit'}):''}</span></div>`;
+}
+async function loadWx(){
+  if(wxBusy)return;
+  wxBusy=true;clearTimeout(wxTimer);renderWx();
+  const u='https://api.open-meteo.com/v1/forecast?latitude=13.34&longitude=77.10&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=3';
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),12000);
+  try{
+    const r=await fetch(u,{signal:ctl.signal,cache:'no-store'});
+    if(!r.ok)throw new Error('http');
+    const j=await r.json();if(!j.current||!j.daily)throw new Error('data');
+    W=j;WXT=Date.now();wxErr=false;LS.s('wxc',JSON.stringify({d:j,t:WXT}));
+  }catch(e){
+    wxErr=true;
+    wxTimer=setTimeout(loadWx,15000); /* keep retrying until it works */
+  }
+  clearTimeout(to);wxBusy=false;renderWx();
+}
+/* reload weather the moment internet comes back or the tab is opened again */
+addEventListener('online',()=>{net();loadWx()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!W||wxErr||Date.now()-WXT>6e5))loadWx()});
+
+/* ================= ASSISTANT ================= */
+function answer(k){
+  if(k==='wx'){
+    if(!W){loadWx();return U.nowx[lang]}
+    const c=W.current;
+    return `🌤️ ${U.wx[lang]}: ${Math.round(c.temperature_2m)}°C, ${WX[wxi(c.weather_code)][1][lang]}\n${U.hum[lang]}: ${c.relative_humidity_2m}% • ${U.wind[lang]}: ${Math.round(c.wind_speed_10m)} km/h\n${U.rain[lang]}: ${W.daily.precipitation_probability_max[0]}%`;
+  }
+  if(k==='help')return '🚨 '+U.help[lang]+':\n'+HL.map(h=>`• ${U[h[1]][lang]} — ${h[2]}`).join('\n');
+  const v=vis(k);
+  if(!v.length)return U.none[lang];
+  return U[k][lang]+' ('+O[off][lang]+'):\n'+v.map(x=>{const[a,b]=line(k,x);return `• ${a} — ${b} [${O[x.o][lang]}]`}).join('\n');
+}
+function add(t,c,sp){const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('log').appendChild(d);$('log').scrollTop=1e9;if(sp&&VO)speak(t)}
+function askKey(k){add(U[k][lang],'me');add(answer(k),'bot',1)}
+function ask(text){
+  if(!text.trim())return;
+  add(text,'me');
+  const s=text.toLowerCase();
+  const hits=Object.keys(K).filter(k=>K[k].some(w=>s.includes(w)));
+  if(hits.length){add(hits.map(answer).join('\n\n'),'bot',1);return}
+  const ws=s.split(/[\s,.?!।]+/).filter(w=>w.length>=3),found=[];
+  ['ann','meet','sch','ten'].forEach(k=>vis(k).forEach(x=>{if(ws.some(w=>mt(x).includes(w)))found.push([k,x])}));
+  add(found.length?U.found[lang]+':\n'+found.slice(0,6).map(([k,x])=>{const[a,b]=line(k,x);return `• ${a} — ${b} [${O[x.o][lang]}]`}).join('\n'):U.unk[lang],'bot',1);
+}
+
+/* ================= VOICE ================= */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,micOn=false,talking=false,VO=LS.g('vo')!=='0';
+function speak(t){
+  if(!('speechSynthesis' in window)){toast(U.novoice[lang]);return}
+  const vs=speechSynthesis.getVoices(),code=LC[lang].slice(0,2);
+  const v=vs.find(v=>v.lang.replace('_','-').toLowerCase().startsWith(code));
+  const clean=t.replace(/\p{Extended_Pictographic}|\uFE0F/gu,'').replace(/[•\[\]]/g,', ');
+  const u=new SpeechSynthesisUtterance(clean);u.lang=LC[lang];
+  if(v)u.voice=v;else if(vs.length&&lang>0)toast(U.novoice[lang]);
+  /* pause the mic while speaking so the assistant does not hear itself */
+  u.onstart=()=>{talking=true;stopRec()};
+  u.onend=u.onerror=()=>{talking=false;if(micOn)startRec()};
+  speechSynthesis.cancel();speechSynthesis.speak(u)}
+function stopSpeak(){talking=false;if('speechSynthesis' in window)speechSynthesis.cancel()}
+function micUI(){
+  const b=$('mic');b.classList.toggle('on',micOn);b.textContent=micOn?'⏹️':'🎤';b.setAttribute('aria-pressed',micOn);
+  b.title=b.ariaLabel=micOn?U.micon[lang]:U.micoff[lang];
+  $('vs').textContent=micOn?'🔴 '+U.listening[lang]+' — '+U.micon[lang]:''}
+function spkUI(){
+  const b=$('spk');b.classList.toggle('off',!VO);b.textContent=VO?'🔊':'🔇';b.setAttribute('aria-pressed',VO);
+  b.title=b.ariaLabel=VO?U.spkon[lang]:U.spkoff[lang]}
+function startRec(){
+  if(!micOn||talking||rec||!SR)return;
+  const r=new SR();r.lang=LC[lang];r.continuous=true;r.interimResults=true;
+  r.onresult=e=>{let fin='',im='';
+    for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;e.results[i].isFinal?fin+=t:im+=t}
+    if(fin.trim()){$('q').value='';ask(fin.trim())}else if(im)$('q').value=im};
+  r.onerror=e=>{
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){micOn=false;toast(U.micden[lang]);micUI()}
+    else if(e.error==='language-not-supported'){micOn=false;toast(U.nomic[lang]);micUI()}};
+  r.onend=()=>{rec=null;if(micOn&&!talking)setTimeout(startRec,300)}; /* keep listening until user turns mic off */
+  rec=r;try{r.start()}catch(e){rec=null}}
+function stopRec(){const r=rec;rec=null;if(r){r.onend=null;try{r.abort()}catch(e){}}}
+function setMic(on){
+  if(on&&!SR){toast(U.nomic[lang]);return}
+  micOn=on;if(on){stopSpeak();startRec()}else{stopRec();$('q').value=''}
+  micUI()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&micOn)setMic(false)});
+
+/* ================= UI HELPERS ================= */
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+function theme(t){document.documentElement.dataset.theme=t;LS.s('th',t);$('th').textContent=t==='dark'?'☀️':'🌙'}
+const FS=[13,15,16,18,20,22];let fi=+LS.g('fi');if(!(fi>=0&&fi<FS.length))fi=2;
+function fsz(d){fi=Math.max(0,Math.min(FS.length-1,fi+d));document.documentElement.style.fontSize=FS[fi]+'px';LS.s('fi',fi)}
+function net(){$('net').hidden=navigator.onLine;$('net').textContent='📴 '+U.offline[lang]}
+function qr(){if(typeof QRCode!=='undefined'&&!$('qr').firstChild){try{new QRCode($('qr'),{text:location.href,width:84,height:84})}catch(e){}}}
+
+/* ================= EVENTS ================= */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.o){off=d.o;render()}
+  else if(d.l){lang=+d.l;LS.s('lg',lang);stopSpeak();if(micOn){stopRec();startRec()}render();$('log').innerHTML='';add(U.hello[lang],'bot')}
+  else if(d.s)askKey(d.s)
+  else if(d.sp!==undefined){const x=ACT[+d.sp];speak(x.a+'. '+x.b)}
+  else if(d.wa!==undefined){const x=ACT[+d.wa];window.open('https://wa.me/?text='+encodeURIComponent('📢 '+O[x.o][lang]+'\n'+x.a+'\n'+x.b+'\n— '+U.title[lang]),'_blank','noopener')}
+  else if(d.th)theme(document.documentElement.dataset.theme==='dark'?'light':'dark')
+  else if(d.fs)fsz(+d.fs)
+  else if(d.send){ask($('q').value);$('q').value=''}
+  else if(d.wx)loadWx()
+  else if(d.clr){stopSpeak();$('log').innerHTML='';add(U.hello[lang],'bot')}
+  else if(d.mic)setMic(!micOn)
+  else if(d.spk){VO=!VO;LS.s('vo',VO?1:0);if(!VO)stopSpeak();spkUI()}
+  else if(d.add)addNotice()
+  else if(d.del){const[k,i]=d.del.split(':');(EXT[k]||[]).splice(+i,1);LS.s('ext',JSON.stringify(EXT));render()}
+  else if(d.ad){const a=$('adm');a.hidden=!a.hidden;if(!a.hidden)a.scrollIntoView({behavior:'smooth'})}
+});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){ask($('q').value);$('q').value=''}});
+$('srch').addEventListener('input',e=>{sq=e.target.value.trim().toLowerCase();lists()});
+function clock(){const n=new Date();$('time').textContent=n.toLocaleTimeString(LC[lang]);$('date').textContent=n.toLocaleDateString(LC[lang],{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+addEventListener('online',net);addEventListener('offline',net);
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+
+/* ================= START ================= */
+theme(LS.g('th')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+fsz(0);render();add(U.hello[lang],'bot');loadWx();setInterval(loadWx,600000);
+clock();setInterval(()=>{clock();cd()},1000);
+</script>
+</body>
+</html>
